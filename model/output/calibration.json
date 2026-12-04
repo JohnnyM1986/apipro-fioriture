@@ -1,38 +1,38 @@
 {
  "robinia": {
-  "source": "UNIPD (Birolo) 20/11/2026",
+  "source": "UNIPD (Birolo) 03/12/2026 – revisione R01, proposta beta",
   "accumulation_start": "03-01",
   "base_temp_c": 5.0,
   "thresholds_gdd": {
-   "F1": 350.0,
-   "F3": 450.0,
-   "F5": 550.0
+   "F1": 250.0,
+   "F3": 350.0,
+   "F5": 450.0
   },
   "spread_p10_p90": {},
   "n_samples": 0,
   "calibration_points": []
  },
  "castagno": {
-  "source": "UNIPD (Birolo) 20/11/2026",
+  "source": "UNIPD (Birolo) 03/12/2026 – revisione R01, proposta beta",
   "accumulation_start": "03-01",
   "base_temp_c": 5.0,
   "thresholds_gdd": {
-   "F1": 950.0,
-   "F3": 1100.0,
-   "F5": 1250.0
+   "F1": 750.0,
+   "F3": 900.0,
+   "F5": 1050.0
   },
   "spread_p10_p90": {},
   "n_samples": 0,
   "calibration_points": []
  },
  "tiglio": {
-  "source": "UNIPD (Birolo) 20/11/2026",
+  "source": "UNIPD (Birolo) 03/12/2026 – revisione R01, proposta beta",
   "accumulation_start": "03-01",
   "base_temp_c": 5.0,
   "thresholds_gdd": {
-   "F1": 800.0,
-   "F3": 950.0,
-   "F5": 1100.0
+   "F1": 650.0,
+   "F3": 800.0,
+   "F5": 950.0
   },
   "spread_p10_p90": {},
   "n_samples": 0,

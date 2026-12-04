@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-04T04:24:24+00:00",
- "model_version": "0.3.0",
+ "generated_at": "2026-12-04T09:49:19+00:00",
+ "model_version": "0.5.0",
  "issue_dates": [
   "01-15",
   "03-01",
@@ -121,109 +121,109 @@
    "species": "castagno",
    "phase": "F1",
    "issue": "01-15",
-   "mae_giorni": 5.58,
-   "bias_giorni": 5.58,
-   "entro_margine": 0.9,
+   "mae_giorni": 5.1,
+   "bias_giorni": 5.1,
+   "entro_margine": 0.87,
    "n": 52
   },
   {
    "species": "castagno",
    "phase": "F1",
    "issue": "03-01",
-   "mae_giorni": 5.52,
-   "bias_giorni": 5.52,
-   "entro_margine": 0.9,
+   "mae_giorni": 4.94,
+   "bias_giorni": 4.94,
+   "entro_margine": 0.87,
    "n": 52
   },
   {
    "species": "castagno",
    "phase": "F1",
    "issue": "04-01",
-   "mae_giorni": 4.69,
-   "bias_giorni": 4.69,
-   "entro_margine": 0.92,
+   "mae_giorni": 4.02,
+   "bias_giorni": 4.02,
+   "entro_margine": 0.9,
    "n": 52
   },
   {
    "species": "castagno",
    "phase": "F1",
    "issue": "05-01",
-   "mae_giorni": 2.92,
-   "bias_giorni": 2.73,
+   "mae_giorni": 1.96,
+   "bias_giorni": 1.38,
+   "entro_margine": 0.9,
+   "n": 52
+  },
+  {
+   "species": "castagno",
+   "phase": "F3",
+   "issue": "01-15",
+   "mae_giorni": 5.17,
+   "bias_giorni": 5.17,
+   "entro_margine": 0.92,
+   "n": 52
+  },
+  {
+   "species": "castagno",
+   "phase": "F3",
+   "issue": "03-01",
+   "mae_giorni": 5.13,
+   "bias_giorni": 5.13,
+   "entro_margine": 0.9,
+   "n": 52
+  },
+  {
+   "species": "castagno",
+   "phase": "F3",
+   "issue": "04-01",
+   "mae_giorni": 4.44,
+   "bias_giorni": 4.4,
+   "entro_margine": 0.9,
+   "n": 52
+  },
+  {
+   "species": "castagno",
+   "phase": "F3",
+   "issue": "05-01",
+   "mae_giorni": 2.38,
+   "bias_giorni": 2.19,
+   "entro_margine": 0.92,
+   "n": 52
+  },
+  {
+   "species": "castagno",
+   "phase": "F5",
+   "issue": "01-15",
+   "mae_giorni": 6.23,
+   "bias_giorni": 6.23,
+   "entro_margine": 0.92,
+   "n": 52
+  },
+  {
+   "species": "castagno",
+   "phase": "F5",
+   "issue": "03-01",
+   "mae_giorni": 6.17,
+   "bias_giorni": 6.17,
+   "entro_margine": 0.92,
+   "n": 52
+  },
+  {
+   "species": "castagno",
+   "phase": "F5",
+   "issue": "04-01",
+   "mae_giorni": 5.13,
+   "bias_giorni": 5.13,
    "entro_margine": 0.94,
    "n": 52
   },
   {
    "species": "castagno",
-   "phase": "F3",
-   "issue": "01-15",
-   "mae_giorni": 6.4,
-   "bias_giorni": 6.37,
-   "entro_margine": 0.9,
-   "n": 52
-  },
-  {
-   "species": "castagno",
-   "phase": "F3",
-   "issue": "03-01",
-   "mae_giorni": 6.31,
-   "bias_giorni": 6.27,
-   "entro_margine": 0.9,
-   "n": 52
-  },
-  {
-   "species": "castagno",
-   "phase": "F3",
-   "issue": "04-01",
-   "mae_giorni": 5.6,
-   "bias_giorni": 5.6,
-   "entro_margine": 0.9,
-   "n": 52
-  },
-  {
-   "species": "castagno",
-   "phase": "F3",
+   "phase": "F5",
    "issue": "05-01",
-   "mae_giorni": 4.04,
-   "bias_giorni": 3.77,
+   "mae_giorni": 3.65,
+   "bias_giorni": 3.46,
    "entro_margine": 0.92,
    "n": 52
-  },
-  {
-   "species": "castagno",
-   "phase": "F5",
-   "issue": "01-15",
-   "mae_giorni": 5.77,
-   "bias_giorni": 5.77,
-   "entro_margine": 0.73,
-   "n": 48
-  },
-  {
-   "species": "castagno",
-   "phase": "F5",
-   "issue": "03-01",
-   "mae_giorni": 5.75,
-   "bias_giorni": 5.75,
-   "entro_margine": 0.73,
-   "n": 48
-  },
-  {
-   "species": "castagno",
-   "phase": "F5",
-   "issue": "04-01",
-   "mae_giorni": 4.88,
-   "bias_giorni": 4.79,
-   "entro_margine": 0.79,
-   "n": 48
-  },
-  {
-   "species": "castagno",
-   "phase": "F5",
-   "issue": "05-01",
-   "mae_giorni": 4.08,
-   "bias_giorni": 3.72,
-   "entro_margine": 0.8,
-   "n": 50
   },
   {
    "species": "limonio",
@@ -337,6 +337,42 @@
    "species": "robinia",
    "phase": "F1",
    "issue": "01-15",
+   "mae_giorni": 7.27,
+   "bias_giorni": 7.27,
+   "entro_margine": 0.67,
+   "n": 52
+  },
+  {
+   "species": "robinia",
+   "phase": "F1",
+   "issue": "03-01",
+   "mae_giorni": 7.04,
+   "bias_giorni": 7.04,
+   "entro_margine": 0.67,
+   "n": 52
+  },
+  {
+   "species": "robinia",
+   "phase": "F1",
+   "issue": "04-01",
+   "mae_giorni": 3.6,
+   "bias_giorni": 3.56,
+   "entro_margine": 0.87,
+   "n": 52
+  },
+  {
+   "species": "robinia",
+   "phase": "F1",
+   "issue": "05-01",
+   "mae_giorni": 2.08,
+   "bias_giorni": 0.75,
+   "entro_margine": 1.0,
+   "n": 12
+  },
+  {
+   "species": "robinia",
+   "phase": "F3",
+   "issue": "01-15",
    "mae_giorni": 6.56,
    "bias_giorni": 6.56,
    "entro_margine": 0.77,
@@ -344,7 +380,7 @@
   },
   {
    "species": "robinia",
-   "phase": "F1",
+   "phase": "F3",
    "issue": "03-01",
    "mae_giorni": 6.46,
    "bias_giorni": 6.46,
@@ -353,7 +389,7 @@
   },
   {
    "species": "robinia",
-   "phase": "F1",
+   "phase": "F3",
    "issue": "04-01",
    "mae_giorni": 3.94,
    "bias_giorni": 3.94,
@@ -362,7 +398,7 @@
   },
   {
    "species": "robinia",
-   "phase": "F1",
+   "phase": "F3",
    "issue": "05-01",
    "mae_giorni": 1.75,
    "bias_giorni": 1.25,
@@ -371,7 +407,7 @@
   },
   {
    "species": "robinia",
-   "phase": "F3",
+   "phase": "F5",
    "issue": "01-15",
    "mae_giorni": 5.83,
    "bias_giorni": 5.83,
@@ -380,7 +416,7 @@
   },
   {
    "species": "robinia",
-   "phase": "F3",
+   "phase": "F5",
    "issue": "03-01",
    "mae_giorni": 5.75,
    "bias_giorni": 5.75,
@@ -389,7 +425,7 @@
   },
   {
    "species": "robinia",
-   "phase": "F3",
+   "phase": "F5",
    "issue": "04-01",
    "mae_giorni": 3.81,
    "bias_giorni": 3.81,
@@ -398,48 +434,12 @@
   },
   {
    "species": "robinia",
-   "phase": "F3",
+   "phase": "F5",
    "issue": "05-01",
    "mae_giorni": 1.51,
    "bias_giorni": 1.28,
    "entro_margine": 0.91,
    "n": 43
-  },
-  {
-   "species": "robinia",
-   "phase": "F5",
-   "issue": "01-15",
-   "mae_giorni": 5.46,
-   "bias_giorni": 5.46,
-   "entro_margine": 0.9,
-   "n": 52
-  },
-  {
-   "species": "robinia",
-   "phase": "F5",
-   "issue": "03-01",
-   "mae_giorni": 5.31,
-   "bias_giorni": 5.31,
-   "entro_margine": 0.92,
-   "n": 52
-  },
-  {
-   "species": "robinia",
-   "phase": "F5",
-   "issue": "04-01",
-   "mae_giorni": 3.94,
-   "bias_giorni": 3.94,
-   "entro_margine": 0.94,
-   "n": 52
-  },
-  {
-   "species": "robinia",
-   "phase": "F5",
-   "issue": "05-01",
-   "mae_giorni": 1.54,
-   "bias_giorni": 1.35,
-   "entro_margine": 0.94,
-   "n": 52
   },
   {
    "species": "rododendro",
@@ -652,6 +652,42 @@
    "species": "tiglio",
    "phase": "F1",
    "issue": "01-15",
+   "mae_giorni": 5.35,
+   "bias_giorni": 5.35,
+   "entro_margine": 0.85,
+   "n": 52
+  },
+  {
+   "species": "tiglio",
+   "phase": "F1",
+   "issue": "03-01",
+   "mae_giorni": 5.19,
+   "bias_giorni": 5.19,
+   "entro_margine": 0.85,
+   "n": 52
+  },
+  {
+   "species": "tiglio",
+   "phase": "F1",
+   "issue": "04-01",
+   "mae_giorni": 3.67,
+   "bias_giorni": 3.67,
+   "entro_margine": 0.94,
+   "n": 52
+  },
+  {
+   "species": "tiglio",
+   "phase": "F1",
+   "issue": "05-01",
+   "mae_giorni": 1.52,
+   "bias_giorni": 1.25,
+   "entro_margine": 0.92,
+   "n": 52
+  },
+  {
+   "species": "tiglio",
+   "phase": "F3",
+   "issue": "01-15",
    "mae_giorni": 5.1,
    "bias_giorni": 5.1,
    "entro_margine": 0.9,
@@ -659,7 +695,7 @@
   },
   {
    "species": "tiglio",
-   "phase": "F1",
+   "phase": "F3",
    "issue": "03-01",
    "mae_giorni": 4.98,
    "bias_giorni": 4.98,
@@ -668,7 +704,7 @@
   },
   {
    "species": "tiglio",
-   "phase": "F1",
+   "phase": "F3",
    "issue": "04-01",
    "mae_giorni": 3.96,
    "bias_giorni": 3.96,
@@ -677,7 +713,7 @@
   },
   {
    "species": "tiglio",
-   "phase": "F1",
+   "phase": "F3",
    "issue": "05-01",
    "mae_giorni": 2.04,
    "bias_giorni": 1.54,
@@ -686,7 +722,7 @@
   },
   {
    "species": "tiglio",
-   "phase": "F3",
+   "phase": "F5",
    "issue": "01-15",
    "mae_giorni": 5.58,
    "bias_giorni": 5.58,
@@ -695,7 +731,7 @@
   },
   {
    "species": "tiglio",
-   "phase": "F3",
+   "phase": "F5",
    "issue": "03-01",
    "mae_giorni": 5.52,
    "bias_giorni": 5.52,
@@ -704,7 +740,7 @@
   },
   {
    "species": "tiglio",
-   "phase": "F3",
+   "phase": "F5",
    "issue": "04-01",
    "mae_giorni": 4.69,
    "bias_giorni": 4.69,
@@ -713,47 +749,11 @@
   },
   {
    "species": "tiglio",
-   "phase": "F3",
+   "phase": "F5",
    "issue": "05-01",
    "mae_giorni": 2.92,
    "bias_giorni": 2.73,
    "entro_margine": 0.94,
-   "n": 52
-  },
-  {
-   "species": "tiglio",
-   "phase": "F5",
-   "issue": "01-15",
-   "mae_giorni": 6.4,
-   "bias_giorni": 6.37,
-   "entro_margine": 0.9,
-   "n": 52
-  },
-  {
-   "species": "tiglio",
-   "phase": "F5",
-   "issue": "03-01",
-   "mae_giorni": 6.31,
-   "bias_giorni": 6.27,
-   "entro_margine": 0.9,
-   "n": 52
-  },
-  {
-   "species": "tiglio",
-   "phase": "F5",
-   "issue": "04-01",
-   "mae_giorni": 5.6,
-   "bias_giorni": 5.6,
-   "entro_margine": 0.9,
-   "n": 52
-  },
-  {
-   "species": "tiglio",
-   "phase": "F5",
-   "issue": "05-01",
-   "mae_giorni": 4.04,
-   "bias_giorni": 3.77,
-   "entro_margine": 0.92,
    "n": 52
   }
  ],
@@ -779,20 +779,20 @@
   {
    "species": "castagno",
    "phase": "F1",
-   "2024": 169.0,
-   "2025": 166.0
+   "2024": 155.0,
+   "2025": 154.0
   },
   {
    "species": "castagno",
    "phase": "F3",
-   "2024": 178.0,
-   "2025": 174.0
+   "2024": 165.0,
+   "2025": 164.0
   },
   {
    "species": "castagno",
    "phase": "F5",
-   "2024": 186.0,
-   "2025": 182.0
+   "2024": 175.0,
+   "2025": 172.0
   },
   {
    "species": "limonio",
@@ -815,20 +815,20 @@
   {
    "species": "robinia",
    "phase": "F1",
+   "2024": 103.0,
+   "2025": 108.0
+  },
+  {
+   "species": "robinia",
+   "phase": "F3",
    "2024": 119.0,
    "2025": 119.0
   },
   {
    "species": "robinia",
-   "phase": "F3",
+   "phase": "F5",
    "2024": 129.0,
    "2025": 127.0
-  },
-  {
-   "species": "robinia",
-   "phase": "F5",
-   "2024": 138.0,
-   "2025": 138.0
   },
   {
    "species": "rododendro",
@@ -869,20 +869,20 @@
   {
    "species": "tiglio",
    "phase": "F1",
+   "2024": 147.0,
+   "2025": 147.0
+  },
+  {
+   "species": "tiglio",
+   "phase": "F3",
    "2024": 159.0,
    "2025": 158.0
   },
   {
    "species": "tiglio",
-   "phase": "F3",
+   "phase": "F5",
    "2024": 169.0,
    "2025": 166.0
-  },
-  {
-   "species": "tiglio",
-   "phase": "F5",
-   "2024": 178.0,
-   "2025": 174.0
   }
  ],
  "elevation_gradient_F1": [
@@ -901,13 +901,13 @@
   {
    "species": "castagno",
    "year": 2024,
-   "giorni_per_100m": 4.31,
+   "giorni_per_100m": 4.41,
    "n_punti": 23
   },
   {
    "species": "castagno",
    "year": 2025,
-   "giorni_per_100m": 3.76,
+   "giorni_per_100m": 3.42,
    "n_punti": 23
   },
   {
@@ -925,13 +925,13 @@
   {
    "species": "robinia",
    "year": 2024,
-   "giorni_per_100m": 4.62,
+   "giorni_per_100m": 4.17,
    "n_punti": 23
   },
   {
    "species": "robinia",
    "year": 2025,
-   "giorni_per_100m": 3.89,
+   "giorni_per_100m": 3.71,
    "n_punti": 23
   },
   {
@@ -961,20 +961,20 @@
   {
    "species": "tiglio",
    "year": 2024,
-   "giorni_per_100m": 4.34,
+   "giorni_per_100m": 4.31,
    "n_punti": 23
   },
   {
    "species": "tiglio",
    "year": 2025,
-   "giorni_per_100m": 3.4,
+   "giorni_per_100m": 3.7,
    "n_punti": 23
   }
  ],
  "threshold_sources": {
-  "robinia": "UNIPD (Birolo) 20/11/2026",
-  "castagno": "UNIPD (Birolo) 20/11/2026",
-  "tiglio": "UNIPD (Birolo) 20/11/2026",
+  "robinia": "UNIPD (Birolo) 03/12/2026 – revisione R01, proposta beta",
+  "castagno": "UNIPD (Birolo) 03/12/2026 – revisione R01, proposta beta",
+  "tiglio": "UNIPD (Birolo) 03/12/2026 – revisione R01, proposta beta",
   "tarassaco": "calibrazione inversa dalla finestra di letteratura",
   "amorfa": "calibrazione inversa dalla finestra di letteratura",
   "rododendro": "calibrazione inversa dalla finestra di letteratura",
@@ -984,6 +984,26 @@
   {
    "species": "robinia",
    "soglie": "UNIPD",
+   "gdd": {
+    "F1": 250,
+    "F3": 350,
+    "F5": 450
+   },
+   "inizio_accumulo": "03-01",
+   "doy_mediana": {
+    "F1": 113,
+    "F3": 125,
+    "F5": 134
+   },
+   "finestra_letteratura": [
+    4,
+    5
+   ],
+   "validazione": "TEST SOLTANTO"
+  },
+  {
+   "species": "robinia",
+   "soglie": "UNIPD precedente (0.4.1)",
    "gdd": {
     "F1": 350,
     "F3": 450,
@@ -999,7 +1019,7 @@
     4,
     5
    ],
-   "validazione": "TEST SOLTANTO"
+   "validazione": null
   },
   {
    "species": "robinia",
@@ -1025,6 +1045,26 @@
    "species": "castagno",
    "soglie": "UNIPD",
    "gdd": {
+    "F1": 750,
+    "F3": 900,
+    "F5": 1050
+   },
+   "inizio_accumulo": "03-01",
+   "doy_mediana": {
+    "F1": 158,
+    "F3": 168,
+    "F5": 177
+   },
+   "finestra_letteratura": [
+    6,
+    6
+   ],
+   "validazione": "TEST SOLTANTO"
+  },
+  {
+   "species": "castagno",
+   "soglie": "UNIPD precedente (0.4.1)",
+   "gdd": {
     "F1": 950,
     "F3": 1100,
     "F5": 1250
@@ -1039,7 +1079,7 @@
     6,
     6
    ],
-   "validazione": "TEST SOLTANTO"
+   "validazione": null
   },
   {
    "species": "castagno",
@@ -1065,6 +1105,26 @@
    "species": "tiglio",
    "soglie": "UNIPD",
    "gdd": {
+    "F1": 650,
+    "F3": 800,
+    "F5": 950
+   },
+   "inizio_accumulo": "03-01",
+   "doy_mediana": {
+    "F1": 151,
+    "F3": 161,
+    "F5": 171
+   },
+   "finestra_letteratura": [
+    5,
+    7
+   ],
+   "validazione": "TEST SOLTANTO"
+  },
+  {
+   "species": "tiglio",
+   "soglie": "UNIPD precedente (0.4.1)",
+   "gdd": {
     "F1": 800,
     "F3": 950,
     "F5": 1100
@@ -1079,7 +1139,7 @@
     5,
     7
    ],
-   "validazione": "TEST SOLTANTO"
+   "validazione": null
   },
   {
    "species": "tiglio",
