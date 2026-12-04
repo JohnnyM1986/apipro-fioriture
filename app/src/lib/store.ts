@@ -327,7 +327,18 @@ class SupabaseStore implements DataStore {
     if (photo_path) payload.photo_path = photo_path
     else if (!keep_photo_url) payload.photo_path = null
     // qc_flags è calcolato anche dal database (trigger), qui non viene inviato
-    const { data, error } = await this.sb.from('observations').upsert(payload).select('*').single()
+    if (!payload.sowing_date) delete payload.sowing_date
+    if (!payload.emergence_date) delete payload.emergence_date
+    let { data, error } = await this.sb.from('observations').upsert(payload).select('*').single()
+    if (error && /sowing_date|emergence_date/.test(error.message ?? '')) {
+      // database senza la migrazione 0006: la data finisce nelle note, così non si perde
+      const extra = [payload.sowing_date && `Data di semina: ${payload.sowing_date}`, payload.emergence_date && `Data di emergenza: ${payload.emergence_date}`]
+        .filter(Boolean).join('. ')
+      delete payload.sowing_date
+      delete payload.emergence_date
+      payload.note = [payload.note, extra].filter(Boolean).join(' · ').slice(0, 1000) || null
+      ;({ data, error } = await this.sb.from('observations').upsert(payload).select('*').single())
+    }
     if (error) throw error
     return { ...(data as Observation), photo_url: keep_photo_url ?? null }
   }

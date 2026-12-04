@@ -50,7 +50,7 @@ async function run(width, height, tag) {
   check((await p.locator('.toast').innerText()).includes('inviata'), `${tag} evento inviato`)
 
   // 2. richiesta di partecipazione
-  await p.locator('.strength-card').first().click()
+  await p.locator('.strength-card', { hasText: 'Forza degli alveari' }).first().click()
   await p.getByRole('button', { name: 'Chiedi di partecipare' }).click()
   await p.getByLabel('Nome e cognome *').fill('Mario Rossi')
   await p.getByLabel(/^Email/).fill('mario.rossi@example.com')

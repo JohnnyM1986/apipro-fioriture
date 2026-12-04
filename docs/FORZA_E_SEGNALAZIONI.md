@@ -23,8 +23,12 @@ Attività 12 (WP4). Riprende lo strumento *stima-api-favo* senza l'analisi autom
 1. L'apicoltore sceglie apiario e arnia, poi per ogni favo fotografa il **lato A**.
 2. Tocca i **4 angoli** del favo (alto-sinistra, alto-destra, basso-destra, basso-sinistra): l'app raddrizza la foto e
    la divide in **6 sesti: 3 colonne × 2 righe** (due linee verticali e una orizzontale), numerati 1 2 3 in alto e 4 5 6 in basso.
-3. Per ogni sesto indica con un tocco quanti sesti della sua superficie sono coperti di api, **da 0 (vuoto) a 6 (pieno)**.
-   L'artefatto usava 1–6: lo 0 è stato aggiunto per i sesti senza api [DA VERIFICARE con il protocollo UNIPD].
+3. Per ogni sesto indica con un tocco quanti sesti della sua superficie sono coperti di api. **Scala (release 0.5.0,
+   confermata da UNIPD il 03/12/2026)**: **0 = sesto completamente privo di api**; da 1 a 6 classi uniformi, ognuna
+   ampia 1/6 della superficie: 1 = api fino a 1/6, 2 = fino a 2/6, 3 = fino a metà, 4 = fino a 4/6, 5 = fino a 5/6,
+   6 = tutto il sesto coperto. L'artefatto di luglio usava 1–6; lo 0 è riservato ai sesti senza api. La stessa definizione
+   è nell'aiuto sotto la griglia (toccando un valore se ne legge il significato), nel report PDF e nell'esportazione CSV
+   (colonna `scala_valori`).
 4. Lo stesso per il **lato B**. Se la foto non viene bene si può valutare «senza foto», direttamente a vista.
 5. Totali automatici: per lato (su 36), per arnia e media per lato.
 

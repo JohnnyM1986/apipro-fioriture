@@ -7,6 +7,9 @@ import { IconCheck, IconClose, IconPin, IconPlus } from '../components/Icons'
 import type { DataStore } from '../lib/store'
 import type { LocationSource, Observation, Site } from '../lib/types'
 import { WARNING_TEXT, qcWarnings, requiredErrors, todayRome } from '../lib/validation'
+import { SowingField } from '../components/SowingField'
+import { PlantCard } from '../components/PlantCard'
+import { SOWING_SPECIES, sowingError, writeSowing, type SowingEntry } from '../lib/sowing'
 
 interface Props {
   store: DataStore
@@ -38,7 +41,11 @@ export function NewObservation({ store, sites, observations, editing, onSaved, o
   const [note, setNote] = useState(editing?.note ?? '')
   const [photo, setPhoto] = useState<File | null>(null)
   const [keepPhoto, setKeepPhoto] = useState<string | null>(editing?.photo_url ?? null)
+  const [sow, setSow] = useState<SowingEntry | null>(() =>
+    editing?.emergence_date ? { date: editing.emergence_date, kind: 'emergenza' }
+      : editing?.sowing_date ? { date: editing.sowing_date, kind: 'semina' } : null)
   const [busy, setBusy] = useState(false)
+  const [howTo, setHowTo] = useState<string | null>(null)
   const [err, setErr] = useState('')
 
   const draft = { lat, lon, species_id: speciesId, phase_code: phase, observed_on: date, site_id: siteId, id: editing?.id }
@@ -46,12 +53,15 @@ export function NewObservation({ store, sites, observations, editing, onSaved, o
   const warnings = useMemo(() => qcWarnings(draft, observations), [lat, lon, speciesId, phase, date, siteId, observations])
   const species = speciesId ? speciesById(speciesId) : undefined
   const chip = species && <span className="sp-chip"><SpeciesBadge s={species} size={30} />{species.label}</span>
+  const sowOn = !!speciesId && !!SOWING_SPECIES[speciesId]
+  const sowDate = sowOn && sow?.date ? sow.date : ''
+  const sowErr = sowingError(sowDate, date, today)
 
   const stepOk = [
     lat != null && lon != null && (!newPlace || !saveAsSite || siteName.trim().length > 0),
     !!speciesId,
     !!phase,
-    !requiredErrors({ ...draft }, today).some((e) => e.includes('data') || e.includes('futura')),
+    !requiredErrors({ ...draft }, today).some((e) => e.includes('data') || e.includes('futura')) && !sowErr,
     true,
     errors.length === 0
   ]
@@ -62,6 +72,7 @@ export function NewObservation({ store, sites, observations, editing, onSaved, o
 
   const submit = async () => {
     if (errors.length) return setErr(errors.join('. '))
+    if (sowErr) return setErr(sowErr)
     setBusy(true); setErr('')
     try {
       let sId = siteId
@@ -82,10 +93,14 @@ export function NewObservation({ store, sites, observations, editing, onSaved, o
           location_source: locSrc,
           note: note.trim() || null,
           photo,
-          keep_photo_url: photo ? null : keepPhoto
+          keep_photo_url: photo ? null : keepPhoto,
+          sowing_date: sowDate && sow?.kind === 'semina' ? sowDate : null,
+          emergence_date: sowDate && sow?.kind === 'emergenza' ? sowDate : null
         },
         warnings
       )
+      // la data serve anche alle previsioni di questo dispositivo
+      if (sowDate && sow) writeSowing(speciesId!, { date: sowDate, kind: sow.kind })
       onSaved(saved)
     } catch (e) {
       setErr('Salvataggio non riuscito: ' + ((e as Error).message || 'riprova'))
@@ -154,12 +169,28 @@ export function NewObservation({ store, sites, observations, editing, onSaved, o
           <input className="full" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Cerca la pianta" />
           <div className="choice-list">
             {SPECIES.filter((s) => (s.label + ' ' + s.scientific).toLowerCase().includes(filter.toLowerCase())).map((s) => (
-              <button key={s.id} type="button" className={'choice' + (speciesId === s.id ? ' sel' : '')} onClick={() => { setSpeciesId(s.id); setStep(2) }}>
-                <SpeciesBadge s={s} />
-                <span><b>{s.label}</b><small><i>{s.scientific}</i> · {s.habitat}</small></span>
-              </button>
+              <div key={s.id} className="choice-wrap">
+                <button type="button" className={'choice' + (speciesId === s.id ? ' sel' : '')} onClick={() => { setSpeciesId(s.id); setStep(2) }}>
+                  <SpeciesBadge s={s} />
+                  <span><b>{s.label}</b><small><i>{s.scientific}</i> · {s.habitat}</small></span>
+                </button>
+                <button type="button" className="how-btn" onClick={() => setHowTo(s.id)} aria-label={`Come riconoscere: ${s.label}`} title="Come riconoscerla">?</button>
+              </div>
             ))}
           </div>
+          <p className="hint">Tocca <b>?</b> per vedere le foto della pianta senza fiori e in fioritura.</p>
+          {howTo && speciesById(howTo) && (
+            <div className="sheet-back" onClick={() => setHowTo(null)}>
+              <div className="sheet" role="dialog" aria-modal="true" aria-label="Come riconoscerla" onClick={(e) => e.stopPropagation()}>
+                <button type="button" className="icon-btn sheet-close" onClick={() => setHowTo(null)} aria-label="Chiudi"><IconClose /></button>
+                <PlantCard s={speciesById(howTo)!} />
+                <div className="sheet-actions">
+                  <button type="button" className="btn secondary" onClick={() => setHowTo(null)}>Chiudi</button>
+                  <button type="button" className="btn" onClick={() => { setSpeciesId(howTo); setHowTo(null); setStep(2) }}>Scelgo questa pianta</button>
+                </div>
+              </div>
+            </div>
+          )}
         </section>
       )}
 
@@ -192,6 +223,12 @@ export function NewObservation({ store, sites, observations, editing, onSaved, o
           <input className="full" type="date" value={date} max={today} onChange={(e) => setDate(e.target.value)} />
           <p className="hint">Se compili più tardi, indica la data reale dell'osservazione.</p>
           {date > today && <p className="error">La data non può essere futura.</p>}
+          {sowOn && (
+            <>
+              <SowingField speciesId={speciesId!} value={sow} onChange={setSow} max={date || today} />
+              {sowErr && <p className="error">{sowErr}</p>}
+            </>
+          )}
         </section>
       )}
 
@@ -221,6 +258,7 @@ export function NewObservation({ store, sites, observations, editing, onSaved, o
             <dt>Pianta</dt><dd>{species ? <>{species.label} <i>({species.scientific})</i></> : '—'} <button type="button" className="btn link" onClick={() => setStep(1)}>modifica</button></dd>
             <dt>Fase</dt><dd>{phase ? `${phase} · ${phaseByCode(phase)?.label}` : '—'} <button type="button" className="btn link" onClick={() => setStep(2)}>modifica</button></dd>
             <dt>Data</dt><dd>{date ? new Date(date + 'T12:00:00').toLocaleDateString('it-IT') : '—'} <button type="button" className="btn link" onClick={() => setStep(3)}>modifica</button></dd>
+            {sowDate && (<><dt>{sow?.kind === 'emergenza' ? 'Emergenza' : 'Semina'}</dt><dd>{new Date(sowDate + 'T12:00:00').toLocaleDateString('it-IT')} <button type="button" className="btn link" onClick={() => setStep(3)}>modifica</button></dd></>)}
             <dt>Luogo</dt><dd>{siteId ? sites.find((s) => s.id === siteId)?.name : saveAsSite && siteName ? siteName + ' (nuovo)' : 'Segnalazione occasionale'} <button type="button" className="btn link" onClick={() => setStep(0)}>modifica</button></dd>
             {note && (<><dt>Note</dt><dd>{note}</dd></>)}
             {(photo || keepPhoto) && (<><dt>Foto</dt><dd>presente</dd></>)}

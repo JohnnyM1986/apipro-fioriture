@@ -89,7 +89,7 @@ export function StrengthHome({ store, onNew, flash }: { store: DataStore; onNew:
         <ol className="plain">
           <li>Scegli l'apiario, scrivi il nome o il numero dell'arnia.</li>
           <li>Per ogni favo fotografa il lato A, tocca i 4 angoli del favo (in alto a sinistra, in alto a destra, in basso a destra, in basso a sinistra): l'app raddrizza la foto e la divide in 6 sesti.</li>
-          <li>Per ogni sesto indica quanti sesti della sua superficie sono coperti di api, da 0 (vuoto) a 6 (pieno). Poi fai lo stesso con il lato B.</li>
+          <li>Per ogni sesto indica quanti sesti della sua superficie sono coperti di api: 0 solo se il sesto è completamente privo di api, poi da 1 (fino a 1/6) a 6 (tutto coperto), a passi uguali. Poi fai lo stesso con il lato B.</li>
           <li>Se la foto non viene bene puoi valutare il favo «senza foto», direttamente a vista.</li>
         </ol>
         <p className="fc-small">Segui il protocollo consegnato durante la formazione. [Protocollo in PDF: DA VERIFICARE]</p>

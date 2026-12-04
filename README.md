@@ -6,7 +6,7 @@
 WebApp di *citizen science* del progetto **ApiPRO** (PEI-AGRI, CSR Veneto 2023–2027): apicoltori e cittadini segnalano le fasi di fioritura delle principali piante mellifere; le segnalazioni alimentano un modello che prevede inizio, piena fioritura e fine nelle diverse zone della regione e si ricalibra con i dati raccolti.
 
 [![Pubblica WebApp (test)](https://github.com/JohnnyM1986/apipro-fioriture/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/JohnnyM1986/apipro-fioriture/actions/workflows/deploy-pages.yml)
-![Release](https://img.shields.io/badge/release-0.1%20in%20prova-f2b632)
+![Release](https://img.shields.io/badge/release-0.5.0%20sperimentale-f2b632)
 ![Licenza](https://img.shields.io/badge/licenza-MIT-2f6b3a)
 
 👉 **Versione di prova:** https://johnnym1986.github.io/apipro-fioriture/
@@ -18,6 +18,7 @@ WebApp di *citizen science* del progetto **ApiPRO** (PEI-AGRI, CSR Veneto 2023�
 
 - [Come funziona](#come-funziona)
 - [Partecipare](#partecipare)
+- [Novità della release 0.5.0](#novità-della-release-050)
 - [Novità della release 0.4](#novità-della-release-04)
 - [Veste grafica (release 0.3.1)](#veste-grafica-release-031)
 - [Funzioni della release 0.1](#funzioni-della-release-01)
@@ -49,6 +50,27 @@ Partecipare è semplice e non richiede registrazione:
 - se la fioritura finisce per **sfalcio, raccolta o rimozione**, scrivilo nelle note e non indicare F5 solo per questo;
 - osserva solo da luoghi accessibili in sicurezza, senza entrare in proprietà private.
 
+## Novità della release 0.5.0
+
+<p align="center">
+  <img src="docs/img/riconoscere_piante.png" width="200" alt="Riconoscere le piante">
+  <img src="docs/img/semina_colza.png" width="200" alt="Colza: data di semina facoltativa">
+</p>
+
+Versione sperimentale concordata con l'Università di Padova (M. Birolo, mail del 03 e 04/12/2026):
+
+- **Previsioni più precoci per acacia, castagno e tiglio**: nuove soglie in gradi giorno (robinia 250/350/450, castagno
+  750/900/1050, tiglio 650/800/950). Le date medie in pianura e collina anticipano di 9–13 giorni.
+- **Colza e girasole**: campo facoltativo **data di semina** (colza) e **data di semina / emergenza** (girasole). Con la
+  data la previsione passa dal solo calendario ai gradi giorno; la data è anche nell'esportazione CSV.
+- **Riconoscere le piante**: nuova pagina con due foto reali per ognuna delle 11 piante (senza fiori e in fioritura, con
+  autore e licenza) e il protocollo di osservazione completo; nella segnalazione il pulsante **?** apre la scheda della pianta.
+- **Forza degli alveari**: lo 0 vale solo per il sesto completamente privo di api; le classi da 1 a 6 hanno tutte la
+  stessa ampiezza (1/6 della superficie). Aggiornati aiuto, report PDF ed esportazione.
+- Confermati: scala F0–F5, avviso di precisione oltre 15 km o 150 m di dislivello, nessuna correzione aggiuntiva per la quota.
+
+Dettagli in [docs/NOVITA_0.5.md](docs/NOVITA_0.5.md), [docs/PREVISIONI.md](docs/PREVISIONI.md) e [CHANGELOG.md](CHANGELOG.md).
+
 ## Novità della release 0.4
 
 <p align="center">
@@ -59,7 +81,7 @@ Partecipare è semplice e non richiede registrazione:
 - **Altre segnalazioni**: oltre alle fioriture si possono segnalare sciami, morie o spopolamenti, il calabrone asiatico
   o altri eventi (tipo, luogo, data, note; anonime, senza foto).
 - **Forza degli alveari** (Att.12): stima a vista con il metodo dei sesti. L'app raddrizza la foto del favo, la divide in
-  6 sesti (3 colonne × 2 righe) e l'apicoltore indica da 0 a 6 la copertura di ogni sesto. **Le foto non vengono salvate**:
+  6 sesti (3 colonne × 2 righe) e l'apicoltore indica da 0 (nessuna ape) a 6 (tutto coperto) la copertura di ogni sesto. **Le foto non vengono salvate**:
   sul database vanno solo i valori. Accesso con **codice personale** chiesto dall'app e approvato dai responsabili, con
   mail automatiche (Brevo). Ogni stima si può **scaricare in PDF** (0.4.1) da conservare.
 - **Area responsabili**: richieste, codici degli apicoltori, esportazioni CSV di fioriture, forza e altre segnalazioni.
@@ -148,7 +170,7 @@ Dettagli in [`docs/ARCHITETTURA.md`](docs/ARCHITETTURA.md).
 ## Piano di sviluppo
 
 - [x] **Fase 1 – Raccolta**: WebApp di segnalazione secondo protocollo, database, esportazione CSV *(release 0.1, in prova con l'Università di Padova)*
-- [~] **Fase 2 – Previsioni** (in corso, versione sperimentale 0.3): modello a gradi giorno (soglie UNIPD per robinia, castagno e tiglio) con dati Open-Meteo ERA5-Land e previsioni a 16 giorni, calcolo notturno, schermata Previsioni con filtro Alberi / Prati e campi e misuratore della fioritura (0.3.1) – vedi [docs/PREVISIONI.md](docs/PREVISIONI.md) e [docs/GRAFICA.md](docs/GRAFICA.md)
+- [~] **Fase 2 – Previsioni** (in corso, versione sperimentale 0.5.0): modello a gradi giorno (soglie UNIPD riviste il 03/12/2026 per robinia, castagno e tiglio; colza e girasole dalla data di semina/emergenza) con dati Open-Meteo ERA5-Land e previsioni a 16 giorni, calcolo notturno, schermata Previsioni con filtro Alberi / Prati e campi e misuratore della fioritura (0.3.1) – vedi [docs/PREVISIONI.md](docs/PREVISIONI.md) e [docs/GRAFICA.md](docs/GRAFICA.md)
 - [ ] **Fase 3 – Calibrazione**: ricalibrazione automatica con le segnalazioni, registro delle versioni del modello ed errore medio in giorni
 - [ ] **Fase 4 – Mappe**: livelli di potenzialità mellifera da Earth Engine e indice millefiori
 
@@ -156,7 +178,7 @@ Dettagli in [`docs/ARCHITETTURA.md`](docs/ARCHITETTURA.md).
 
 - I partecipanti **non forniscono nome né email**: un codice anonimo riconosce le segnalazioni dello stesso dispositivo.
 - Ogni partecipante vede e corregge solo le proprie segnalazioni.
-- Il CSV per le elaborazioni scientifiche contiene: identificativi anonimi, specie, fase, data dell'osservazione e d'inserimento, coordinate, presenza della foto, note e avvisi di qualità.
+- Il CSV per le elaborazioni scientifiche contiene: identificativi anonimi, specie, fase, data dell'osservazione e d'inserimento, coordinate, presenza della foto, note, avvisi di qualità e, per colza e girasole, le date di semina o di emergenza se indicate.
 - Le segnalazioni **non sono in questo repository**: stanno nel database del progetto.
 - L'informativa privacy completa sarà pubblicata prima del lancio.
 

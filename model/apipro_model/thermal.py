@@ -200,5 +200,31 @@ def phase_today(pred: dict[str, dict | None], today_doy: int) -> str | None:
     return "F5"
 
 
+def sowing_series(t: pd.Series, season: int, known_until: date, base: float, analog_years) -> tuple[list[int], int]:
+    """Gradi giorno giornalieri (decimi di grado, interi) dal 1° agosto dell'anno prima al 31 ottobre della stagione.
+
+    Servono alle specie con soglie che partono da semina o emergenza (colza, girasole): l'app somma da sola
+    i valori dalla data indicata dall'utente. Fino a known_until il meteo reale (con la previsione a 16 giorni),
+    poi la media dello stesso giorno negli anni analoghi. Restituisce la serie e l'ultimo indice con dati reali (-1 se nessuno).
+    """
+    days = pd.date_range(f"{season - 1}-08-01", f"{season}-10-31", freq="D")
+    g = np.maximum(t.to_numpy(dtype=float) - base, 0.0)
+    gs = pd.Series(g, index=t.index)
+    years = set(analog_years)
+    past = gs[gs.index.year.isin(list(years)) & ~((gs.index.month == 2) & (gs.index.day == 29))]
+    clim = past.groupby([past.index.month, past.index.day]).mean()
+    real = gs.reindex(days)
+    out, last_real = [], -1
+    for i, d in enumerate(days):
+        v = real.iloc[i]
+        if d.date() <= known_until and not np.isnan(v):
+            last_real = i
+        else:
+            md = (d.month, 28 if (d.month == 2 and d.day == 29) else d.day)
+            v = float(clim.get(md, 0.0))
+        out.append(int(round(v * 10)))
+    return out, last_real
+
+
 def doy_to_date(season: int, d: int) -> date:
     return date(season, 1, 1) + timedelta(days=d - 1)

@@ -16,7 +16,9 @@ export const CSV_COLUMNS = [
   'foto_presente',
   'note',
   'avvisi_qualita',
-  'data_ultima_modifica'
+  'data_ultima_modifica',
+  'data_semina',
+  'data_emergenza'
 ] as const
 
 function esc(v: unknown): string {
@@ -40,7 +42,9 @@ export function observationToRow(o: Observation): Record<(typeof CSV_COLUMNS)[nu
     foto_presente: o.photo_url ? 'si' : 'no',
     note: o.note,
     avvisi_qualita: o.qc_flags.join(';'),
-    data_ultima_modifica: o.updated_at
+    data_ultima_modifica: o.updated_at,
+    data_semina: o.sowing_date ?? null,
+    data_emergenza: o.emergence_date ?? null
   }
 }
 
@@ -63,7 +67,7 @@ export function downloadCsv(content: string, filename: string) {
 /** Colonne delle altre esportazioni (release 0.4), come le viste export_strength ed export_events del database. */
 export const STRENGTH_COLUMNS = [
   'id_stima', 'data_visita', 'apicoltore', 'azienda', 'apiario', 'latitudine', 'longitudine', 'arnia', 'favo', 'lato',
-  'sesto_1', 'sesto_2', 'sesto_3', 'sesto_4', 'sesto_5', 'sesto_6', 'totale_lato', 'note', 'data_inserimento'
+  'sesto_1', 'sesto_2', 'sesto_3', 'sesto_4', 'sesto_5', 'sesto_6', 'totale_lato', 'note', 'data_inserimento', 'scala_valori'
 ] as const
 export const EVENT_COLUMNS = ['id_segnalazione', 'id_partecipante', 'tipo', 'data_evento', 'data_inserimento', 'latitudine', 'longitudine', 'note'] as const
 

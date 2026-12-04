@@ -25,6 +25,10 @@ export interface Observation {
   photo_url: string | null
   note: string | null
   qc_flags: string[]
+  /** colza e girasole (release 0.5.0): data di semina, facoltativa */
+  sowing_date?: string | null
+  /** solo girasole: data di emergenza, facoltativa */
+  emergence_date?: string | null
 }
 
 export type ObservationInput = Omit<Observation, 'id' | 'participant_id' | 'created_at' | 'updated_at' | 'qc_flags' | 'photo_url'> & {

@@ -7,6 +7,8 @@ import { MapPicker } from '../components/MapPicker'
 import type { Site } from '../lib/types'
 import { doyToDate, placeNote, placeWord, updatedLabel } from '../lib/forecast'
 import type { ForecastState } from '../lib/useForecast'
+import { SowingField } from '../components/SowingField'
+import { SOWING_SPECIES, type SowingEntry } from '../lib/sowing'
 
 function fmtStart(mmdd: string | null | undefined): string {
   if (!mmdd || mmdd === '01-01') return '1° gennaio'
@@ -28,7 +30,8 @@ const pct = (doy: number) => `${Math.min(100, Math.max(0, ((doy - BAR_START) / (
 const width = (a: number, b: number) => `calc(${pct(b)} - ${pct(a)})`
 
 export function Forecast({ fc, badge, sites }: { fc: ForecastState; badge?: ReactNode; sites: Site[] }) {
-  const { data, point, choose, pickPlace, place, todayDoy, seasonStarted, cards } = fc
+  const { data, point, choose, pickPlace, place, todayDoy, seasonStarted, cards, sowing, setSowing } = fc
+  const [sowEdit, setSowEdit] = useState<{ id: string; v: SowingEntry | null } | null>(null)
   const [picking, setPicking] = useState(false)
   const [draft, setDraft] = useState<{ lat: number; lon: number } | null>(null)
   const closePicker = () => { setPicking(false); setDraft(null) }
@@ -120,11 +123,11 @@ export function Forecast({ fc, badge, sites }: { fc: ForecastState; badge?: Reac
         ))}
       </div>
 
-      <p className="fc-note"><IconClock /> {updatedLabel(data.generated_at, new Date())} · versione sperimentale{badge}</p>
+      <p className="fc-note"><IconClock /> {updatedLabel(data.generated_at, new Date())} · versione sperimentale {__APP_VERSION__}{badge}</p>
       {!seasonStarted && <p className="fc-small">La stagione {data.season} non è ancora iniziata: date calcolate con il meteo degli ultimi 20 anni.</p>}
 
       <div className="fc-list">
-      {shown.map(({ s, f, st, phase }) => {
+      {shown.map(({ s, f, st, phase, sowing: sowUsed }) => {
         const info = data.species[s.id]
         return (
           <article key={s.id} className={`fc-card ${st.key}`}>
@@ -150,7 +153,33 @@ export function Forecast({ fc, badge, sites }: { fc: ForecastState; badge?: Reac
             {(seasonStarted || st.key === 'before') && st.key !== 'none' && (
               <div className="fc-today"><Meter phase={phase} wait={st.key === 'before' ? st.wait : undefined} inline compact /></div>
             )}
-            {info?.model === 'calendar' && <p className="fc-small">Solo calendario da letteratura: la data dipende da semina o gestione e verrà affinata con le vostre segnalazioni.</p>}
+            {sowUsed ? (
+              <p className="fc-small">
+                Stima a gradi giorno dalla {sowUsed.kind === 'emergenza' ? 'emergenza' : 'semina'} del{' '}
+                {new Date(sowUsed.date + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })} (soglie
+                dell'Università di Padova, in validazione{s.id === 'girasole' && sowUsed.kind === 'semina' ? '; dalla semina la data risulta un po\' anticipata' : ''}).
+              </p>
+            ) : info?.model === 'calendar' && (
+              <p className="fc-small">
+                Solo calendario da letteratura: la data dipende da semina o gestione e verrà affinata con le vostre segnalazioni.
+                {sowing[s.id] && ` La data indicata (${new Date(sowing[s.id]!.date + 'T12:00:00').toLocaleDateString('it-IT')}) non vale per la stagione ${data.season} o i dati non sono ancora disponibili.`}
+              </p>
+            )}
+            {SOWING_SPECIES[s.id] && (sowEdit?.id === s.id ? (
+              <div className="fc-sow">
+                <SowingField speciesId={s.id} value={sowEdit.v} onChange={(v) => setSowEdit({ id: s.id, v })}
+                  max={new Date().toISOString().slice(0, 10)} min={`${data.season - 1}-08-01`} />
+                <div className="fc-picker-actions">
+                  <button className="btn secondary small" onClick={() => setSowEdit(null)}>Annulla</button>
+                  <button className="btn small" disabled={!!sowEdit.v && !sowEdit.v.date}
+                    onClick={() => { setSowing(s.id, sowEdit.v?.date ? sowEdit.v : null); setSowEdit(null) }}>Calcola</button>
+                </div>
+              </div>
+            ) : (
+              <button className="btn link fc-sow-btn" onClick={() => setSowEdit({ id: s.id, v: sowing[s.id] ?? null })}>
+                {sowing[s.id] ? 'Cambia la data' : s.id === 'colza' ? 'Conosci la data di semina? Calcola la stima' : 'Conosci la data di semina o di emergenza? Calcola la stima'}
+              </button>
+            ))}
             {info?.validation && (
               <p className="fc-small">Soglie dell'Università di Padova (gradi giorno dal {fmtStart(info.accumulation_start)}): stima per test preliminare, in validazione.</p>
             )}
@@ -166,7 +195,9 @@ export function Forecast({ fc, badge, sites }: { fc: ForecastState; badge?: Reac
           Ogni notte il modello somma il calore accumulato (gradi giorno sopra 5 °C) con le temperature
           misurate e previste a 16 giorni (Open-Meteo, dati ERA5-Land del programma europeo Copernicus). Ogni specie fiorisce
           quando supera la propria soglia: per acacia, castagno e tiglio le soglie indicate dall'Università di Padova
-          (accumulo dal 1° marzo), per le altre specie soglie ricavate dalle finestre di fioritura della letteratura scientifica.
+          (accumulo dal 1° marzo, revisione del 3 dicembre 2026), per colza e girasole le soglie dell'Università di Padova
+          dalla data di semina o di emergenza, se la indichi; per le altre specie soglie ricavate dalle finestre di fioritura
+          della letteratura scientifica.
           Oltre i 16 giorni si usa il meteo dei 20 anni precedenti: la barra chiara indica il margine, quella scura la piena fioritura.
           Le tacchette indicano quanto è intensa la fioritura attesa oggi.
           Con le vostre segnalazioni le soglie verranno ricalibrate sul Veneto.

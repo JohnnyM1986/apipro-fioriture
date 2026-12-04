@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "model"))
 
 from apipro_model import openmeteo, thermal  # noqa: E402
 
-MODEL_VERSION = "0.3.0"
+MODEL_VERSION = "0.5.0"
 HISTORY = ROOT / "model" / "data" / "history.csv.gz"
 ELEVATIONS = ROOT / "model" / "data" / "elevations.json"
 OUT = ROOT / "model" / "output"
@@ -123,7 +123,10 @@ def compare_sources(species, points, temps) -> list[dict]:
         if sid not in part:
             continue
         win = s["literature_window"]
-        for label, cal in (("UNIPD", part[sid]), ("letteratura", inv.get(sid))):
+        prev = s.get("partner_thresholds_previous")
+        prev_cal = (thermal.partner_calibration({**s, "partner_thresholds": {**s["partner_thresholds"], **prev}})
+                    if prev else None)
+        for label, cal in (("UNIPD", part[sid]), ("UNIPD precedente (0.4.1)", prev_cal), ("letteratura", inv.get(sid))):
             if cal is None:
                 continue
             vals = {ph: [] for ph in thermal.PHASES}
@@ -232,9 +235,11 @@ def cmd_hindcast(_args) -> None:
         md.append(f"| {r.species} | {r.phase} | {r.issue} | {r.mae_giorni:.1f} | {r.bias_giorni:+.1f} | {r.entro_margine:.0%} | {r.n} |")
     md += ["", "## Gradiente di quota (inizio fioritura F1)", "", "| Specie | Anno | Giorni ogni 100 m | Punti |", "|---|---|---|---|"]
     md += [f"| {g['species']} | {g['year']} | {g['giorni_per_100m']} | {g['n_punti']} |" for g in grad]
-    md += ["", "## Soglie UNIPD a confronto con la calibrazione da letteratura", "",
+    md += ["", "## Soglie UNIPD (nuove e precedenti) a confronto con la calibrazione da letteratura", "",
            "Date mediane (giorno/mese) nei punti di pianura e collina, anni 2006-2025, con il meteo reale. "
-           "Soglie UNIPD: file ApiPRO_GDD_5specie.xlsx (M. Birolo, 20/11/2026), stime per test preliminare.", "",
+           "Soglie UNIPD: revisione R01 (M. Birolo, 03/12/2026, proposta beta), in uso dalla release 0.5.0; "
+           "«UNIPD precedente»: file ApiPRO_GDD_5specie.xlsx (20/11/2026), in uso fino alla 0.4.2. Stime da verificare "
+           "con le osservazioni.", "",
            "| Specie | Soglie | GDD F1/F3/F5 | Accumulo dal | F1 | F3 | F5 | Finestra letteratura (mesi) |",
            "|---|---|---|---|---|---|---|---|"]
     for r in out["partner_vs_literature"]:
@@ -303,7 +308,8 @@ def cmd_forecast(args) -> None:
         "known_until": known_until.isoformat(),
         "sources": ["Open-Meteo (ERA5-Land, Copernicus; previsioni a 16 giorni) – CC BY 4.0",
                     "Finestre di fioritura da letteratura: config/species.yaml",
-                    "Soglie GDD robinia, castagno, tiglio: UNIPD (M. Birolo), stime per test preliminare"],
+                    "Soglie GDD robinia, castagno, tiglio: UNIPD (M. Birolo), revisione R01 del 03/12/2026, proposta beta",
+                    "Colza e girasole: soglie UNIPD dalla semina/emergenza, se l'utente indica la data (gdd_semina.json)"],
         "species": {s["id"]: {"model": ("thermal_time" if s["id"] in cals else "calendar"),
                               "window": s.get("literature_window"),
                               "threshold_source": (cals[s["id"]].source if s["id"] in cals else None),
@@ -320,6 +326,38 @@ def cmd_forecast(args) -> None:
     APP_DATA.mkdir(parents=True, exist_ok=True)
     (APP_DATA / "predictions.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Previsioni stagione {season}: {len(preds)} punti, dati noti fino al {known_until}")
+    write_sowing(species, points, temps, season, known_until)
+
+
+def write_sowing(species, points, temps, season: int, known_until: date) -> None:
+    """Colza e girasole: soglie UNIPD che partono da semina o emergenza (release 0.5.0).
+
+    Il modello non conosce la data di semina: pubblica i gradi giorno giornalieri di ogni punto e l'app calcola
+    le date dalla data indicata nella segnalazione. Senza data la specie resta «solo calendario»."""
+    sow = [s for s in species if (s.get("partner_thresholds") or {}).get("start_type") in ("sowing", "emergence")]
+    bases = sorted({float(s["partner_thresholds"]["base_temp_c"]) for s in sow})
+    pts = {}
+    last = -1
+    for p in points:
+        t = temps.get(p["id"])
+        if t is None:
+            continue
+        pts[p["id"]] = {}
+        for b in bases:
+            ser, lr = thermal.sowing_series(t, season, known_until, b, analogs(season))
+            pts[p["id"]][f"{b:g}"] = ser
+            last = max(last, lr)
+    out = {
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "model_version": MODEL_VERSION, "season": season, "start": f"{season - 1}-08-01",
+        "known_until": known_until.isoformat(), "last_real_index": last, "unit": "decimi di grado giorno",
+        "species": {s["id"]: {k: s["partner_thresholds"].get(k) for k in
+                              ("base_temp_c", "start_type", "F1", "F3", "F5", "validation", "source", "source_label")}
+                    for s in sow},
+        "points": pts,
+    }
+    (APP_DATA / "gdd_semina.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Gradi giorno da semina/emergenza: {len(pts)} punti, basi {bases}")
 
 
 def main() -> None:

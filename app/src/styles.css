@@ -494,3 +494,68 @@ code { background: var(--tile); padding: 0.1rem 0.35rem; border-radius: 6px; }
   .form-card { max-width: 620px; }
   .value-bar button { height: 42px; }
 }
+
+/* ---- release 0.5.0: data di semina / emergenza (colza, girasole) ---- */
+.sow-field { margin-top: 1rem; padding: 0.8rem 0.9rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.sow-field label { display: block; margin-bottom: 0.4rem; }
+.sow-field label small { color: var(--muted); font-weight: 400; }
+.sow-field .seg2 { grid-template-columns: repeat(2, 1fr); margin: 0.2rem 0 0.6rem; max-width: 360px; }
+.sow-row { display: flex; gap: 0.5rem; align-items: center; }
+.sow-row input { flex: 1; min-width: 0; }
+.sow-field .hint { margin: 0.5rem 0 0; }
+.fc-sow { margin-top: 0.6rem; }
+.fc-sow .sow-field { margin-top: 0; }
+.fc-sow-btn { margin-top: 0.4rem; padding-left: 0; text-align: left; }
+
+/* ---- release 0.5.0: Riconoscere le piante e protocollo ---- */
+.guide .lead { margin: 0.2rem 0 0.8rem; line-height: 1.45; }
+.pg-jump { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.6rem; }
+.pg-jump .chip { padding: 6px 11px; font-size: 0.85rem; }
+.pg-jump .pg-jump-proto { border-color: var(--ocra); color: var(--ocra-text); }
+.pg-group { margin: 1.2rem 0 0.5rem; }
+.pg-list { display: grid; gap: 14px; }
+.pg-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 12px; scroll-margin-top: 90px; }
+.pg-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.pg-head h2, .pg-head h3 { margin: 0; font-size: 1.15rem; }
+.pg-head small { color: var(--muted); font-size: 0.85rem; }
+.pg-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pg-photo { margin: 0; min-width: 0; }
+.pg-photo img, .pg-ph { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 12px; background: var(--tile); }
+.pg-ph { display: grid; place-items: center; align-content: center; gap: 4px; color: var(--muted); }
+.pg-photo figcaption { margin-top: 4px; font-size: 0.85rem; line-height: 1.3; }
+.pg-photo figcaption b { display: block; }
+.pg-credit { display: block; color: var(--muted); font-size: 0.72rem; overflow-wrap: anywhere; }
+.pg-credit a { color: inherit; }
+.pg-text { margin: 10px 0 0; display: grid; grid-template-columns: 1fr; gap: 2px; font-size: 0.93rem; line-height: 1.4; }
+.pg-text dt { font-weight: 700; color: var(--green); }
+.pg-text dd { margin: 0 0 6px; }
+.proto { margin-top: 1.4rem; scroll-margin-top: 90px; line-height: 1.5; }
+.proto h3 { margin: 1rem 0 0.3rem; }
+.proto-phases { list-style: none; padding: 0; display: grid; gap: 8px; }
+.proto-phases li { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 16px; padding: 6px 10px; }
+.proto-phases li > svg { flex: none; background: var(--tile); border-radius: 12px; padding: 3px; }
+.proto-phases small { display: block; color: var(--muted); }
+.pg-foot { margin-top: 1rem; }
+@media (min-width: 700px) {
+  .pg-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proto-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .pg-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .proto-phases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* «Come riconoscerla» nel passo Pianta */
+.choice-wrap { position: relative; min-width: 0; }
+.choice-wrap .choice { width: 100%; padding-right: 54px; }
+.how-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--ocra); background: var(--paper); color: var(--ocra-text); font: 700 1.05rem var(--sans); cursor: pointer; }
+.sheet-back { position: fixed; inset: 0; background: rgba(30, 34, 24, 0.5); z-index: 1500; display: flex; align-items: flex-end; justify-content: center; }
+.sheet { position: relative; background: var(--paper); width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; border-radius: 22px 22px 0 0; padding: 14px 12px calc(14px + env(safe-area-inset-bottom)); }
+.sheet .pg-card { border: 0; padding: 0; background: none; }
+.sheet .pg-head { padding-right: 40px; }
+.sheet-close { position: absolute; top: 10px; right: 10px; }
+.sheet-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+@media (min-width: 700px) {
+  .sheet-back { align-items: center; }
+  .sheet { border-radius: 22px; padding: 18px; }
+}

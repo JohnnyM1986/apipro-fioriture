@@ -1,7 +1,7 @@
 // Report PDF di una stima di forza (release 0.4.1): si crea sul dispositivo, senza passare dal server.
 // L'apicoltore se lo conserva; i dati restano comunque nel database del progetto.
 import type { StrengthVisit } from './types'
-import { GRID_COLS, MAX_VALUE, SESTI, summarize } from './strength'
+import { GRID_COLS, MAX_VALUE, SESTI, summarize , SCALE_TEXT } from './strength'
 
 const fmtDate = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })
 const fmt1 = (n: number) => n.toLocaleString('it-IT', { maximumFractionDigits: 1 })
@@ -105,8 +105,8 @@ export async function downloadVisitPdf(v: StrengthVisit, beekeeper: string | nul
   y += 26
 
   doc.setFontSize(9); doc.setTextColor(...MUTED)
-  doc.text('Per ogni sesto: quanti sesti della sua superficie sono coperti di api, da 0 (nessuna ape) a 6 (pieno). Sesti 1 2 3 in alto, 4 5 6 in basso.', X, y, { maxWidth: W - 2 * X })
-  y += 9
+  doc.text(`Per ogni sesto: ${SCALE_TEXT} Sesti 1 2 3 in alto, 4 5 6 in basso.`, X, y, { maxWidth: W - 2 * X })
+  y += 12
 
   // favi: due griglie 3 × 2 per favo
   const cw = 13, ch = 9.5, blockH = 2 * ch + 14

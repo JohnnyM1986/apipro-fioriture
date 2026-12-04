@@ -1,0 +1,222 @@
+{
+  "robinia": {
+    "pianta": {
+      "file": "img/piante/robinia_pianta.jpg",
+      "author": "AnRo0002",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:20180609Robinia_pseudoacacia2.jpg",
+      "title": "File:20180609Robinia pseudoacacia2.jpg",
+      "alt": "Foglie composte di robinia con le spine sui rametti, senza fiori"
+    },
+    "fiore": {
+      "file": "img/piante/robinia_fiore.jpg",
+      "author": "AnRo0002",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:20130528Robinia_pseudoacacia_Hockenheim3.jpg",
+      "title": "File:20130528Robinia pseudoacacia Hockenheim3.jpg",
+      "alt": "Albero di robinia in piena fioritura coperto di grappoli di fiori bianchi"
+    }
+  },
+  "castagno": {
+    "pianta": {
+      "file": "img/piante/castagno_pianta.jpg",
+      "author": "AnRo0002",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:20190803Castanea_sativa.jpg",
+      "title": "File:20190803Castanea sativa.jpg",
+      "alt": "Foglie di castagno allungate e seghettate, senza fiori"
+    },
+    "fiore": {
+      "file": "img/piante/castagno_fiore.jpg",
+      "author": "AnRo0002",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:20250615Castanea_sativa2.jpg",
+      "title": "File:20250615Castanea sativa2.jpg",
+      "alt": "Ramo di castagno fiorito con lunghi amenti color crema"
+    }
+  },
+  "tiglio": {
+    "pianta": {
+      "file": "img/piante/tiglio_pianta.jpg",
+      "author": "AnRo0002",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:20130716Tilia_cordata1.jpg",
+      "title": "File:20130716Tilia cordata1.jpg",
+      "alt": "Chioma di tiglio con foglie a forma di cuore, senza fiori"
+    },
+    "fiore": {
+      "file": "img/piante/tiglio_fiore.jpg",
+      "author": "AnRo0002",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:20180608Tilia_cordata1.jpg",
+      "title": "File:20180608Tilia cordata1.jpg",
+      "alt": "Fiori di tiglio giallo-chiari con la brattea e le foglie"
+    }
+  },
+  "colza": {
+    "pianta": {
+      "file": "img/piante/colza_pianta.jpg",
+      "author": "Arn",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Colza_fourrager_feuillage.jpg",
+      "title": "File:Colza fourrager feuillage.jpg",
+      "alt": "Foglie di colza blu-verdi e lobate, prima della fioritura"
+    },
+    "fiore": {
+      "file": "img/piante/colza_fiore.jpg",
+      "author": "Aneth David (SLU)",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rapeseed_oil_plant_flowering.jpg",
+      "title": "File:Rapeseed oil plant flowering.jpg",
+      "alt": "Campo di colza in fiore con i grappoli gialli in primo piano"
+    }
+  },
+  "girasole": {
+    "pianta": {
+      "file": "img/piante/girasole_pianta.jpg",
+      "author": "Harry Rose from Dungog, Australia",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Helianthus_annuus_leaf2_-_Flickr_-_Macleay_Grass_Man.jpg",
+      "title": "File:Helianthus annuus leaf2 - Flickr - Macleay Grass Man.jpg",
+      "alt": "Giovane pianta di girasole con grandi foglie dentate, senza fiori"
+    },
+    "fiore": {
+      "file": "img/piante/girasole_fiore.jpg",
+      "author": "PROPOLI87",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fioritura_di_girasoli_in_Valdarno_Superiore_-_Reggello_Firenze.jpg",
+      "title": "File:Fioritura di girasoli in Valdarno Superiore - Reggello Firenze.jpg",
+      "alt": "Campo di girasoli in fiore in Valdarno, Toscana"
+    }
+  },
+  "tarassaco": {
+    "pianta": {
+      "file": "img/piante/tarassaco_pianta.jpg",
+      "author": "Harry Rose from South West Rocks, Australia",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Taraxacum_officinale_plant7_(15754259134).jpg",
+      "title": "File:Taraxacum officinale plant7 (15754259134).jpg",
+      "alt": "Rosetta di foglie dentate di tarassaco, senza fiori"
+    },
+    "fiore": {
+      "file": "img/piante/tarassaco_fiore.jpg",
+      "author": "Steffen Bauer (www.saatpilot.de)",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Taraxacum_officinale_(dandelion),_dandelion_with_yellow_flowers_and_a_ripe_seed_head_in_grass_(SaatPilot).jpg",
+      "title": "File:Taraxacum officinale (dandelion), dandelion with yellow flowers and a ripe seed head in grass (SaatPilot).jpg",
+      "alt": "Tarassaco fiorito con capolini gialli, soffione e foglie"
+    }
+  },
+  "amorfa": {
+    "pianta": {
+      "file": "img/piante/amorfa_pianta.jpg",
+      "author": "Hladac",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:(ms)_Amorpha_fruticosa_2.jpg",
+      "title": "File:(ms) Amorpha fruticosa 2.jpg",
+      "alt": "Foglie composte di amorfa con tante piccole foglioline, senza fiori"
+    },
+    "fiore": {
+      "file": "img/piante/amorfa_fiore.jpg",
+      "author": "AnRo0002",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:20170717Amorpha_fruticosa1.jpg",
+      "title": "File:20170717Amorpha fruticosa1.jpg",
+      "alt": "Spighe di fiori viola scuro di amorfa con antere arancioni"
+    }
+  },
+  "edera": {
+    "pianta": {
+      "file": "img/piante/edera_pianta.jpg",
+      "author": "Acabashi",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gibberd_Garden_tree_truck_ivy_Harlow_Essex_England.jpg",
+      "title": "File:Gibberd Garden tree truck ivy Harlow Essex England.jpg",
+      "alt": "Edera con foglie lobate che si arrampica sul tronco di un albero"
+    },
+    "fiore": {
+      "file": "img/piante/edera_fiore.jpg",
+      "author": "AnRo0002",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:20121015Hedera_helix3.jpg",
+      "title": "File:20121015Hedera helix3.jpg",
+      "alt": "Edera fiorita con ombrelle di fiori giallo-verdi in autunno"
+    }
+  },
+  "rododendro": {
+    "pianta": {
+      "file": "img/piante/rododendro_pianta.jpg",
+      "author": "GT1976",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2017-07-15_(047)_Rhododendron_ferrugineum_(rusty-leaved_alpenrose)_at_Matrei_in_Osttirol,_Austria.jpg",
+      "title": "File:2017-07-15 (047) Rhododendron ferrugineum (rusty-leaved alpenrose) at Matrei in Osttirol, Austria.jpg",
+      "alt": "Cespugli di rododendro alpino tra i massi, senza fiori"
+    },
+    "fiore": {
+      "file": "img/piante/rododendro_fiore.jpg",
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alpenrose-rhododendron.jpg",
+      "title": "File:Alpenrose-rhododendron.jpg",
+      "alt": "Rododendro ferrugineo fiorito con fiori rosa e montagne sullo sfondo"
+    }
+  },
+  "limonio": {
+    "pianta": {
+      "file": "img/piante/limonio_pianta.jpg",
+      "author": "Stefan.lefnaer",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Limonium_narbonense_sl34.jpg",
+      "title": "File:Limonium narbonense sl34.jpg",
+      "alt": "Rosetta di foglie carnose di limonio su terreno salmastro, senza fiori"
+    },
+    "fiore": {
+      "file": "img/piante/limonio_fiore.jpg",
+      "author": "Stefan.lefnaer",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Limonium_narbonense_sl41.jpg",
+      "title": "File:Limonium narbonense sl41.jpg",
+      "alt": "Limonio fiorito tra le rocce della costa, con fiori lilla e foglie a rosetta"
+    }
+  },
+  "astro_marino": {
+    "pianta": {
+      "file": "img/piante/astro_marino_pianta.jpg",
+      "author": "Liné1",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aster_tripolium_1_by_Line1.JPG",
+      "title": "File:Aster tripolium 1 by Line1.JPG",
+      "alt": "Foglie allungate e carnose di astro marino, senza fiori"
+    },
+    "fiore": {
+      "file": "img/piante/astro_marino_fiore.jpg",
+      "author": "Rob Hille",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aster_tripolium_RH_(11).jpg",
+      "title": "File:Aster tripolium RH (11).jpg",
+      "alt": "Pianta di astro marino fiorita con capolini lilla e centro giallo"
+    }
+  }
+}

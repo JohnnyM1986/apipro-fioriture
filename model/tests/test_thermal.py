@@ -16,7 +16,7 @@ ROBINIA = {"id": "robinia", "model": "thermal_time", "base_temp_c": 5,
 def synthetic(offset=0.0, start=1991, end=2026, seed=1):
     days = pd.date_range(f"{start}-01-01", f"{end}-12-31", freq="D")
     rng = np.random.default_rng(seed)
-    doy = days.dayofyear.to_numpy()
+    doy = days.day_of_year.to_numpy()
     tm = 13 - 10 * np.cos(2 * np.pi * (doy - 15) / 365) + rng.normal(0, 2, len(days)) + offset
     return pd.DataFrame({"date": days.date, "tmax": tm + 5, "tmin": tm - 5})
 
@@ -86,3 +86,14 @@ def test_soglie_da_semina_non_usate_senza_data():
     sp = {"id": "colza", "partner_thresholds": {"base_temp_c": 4, "start": None, "start_type": "sowing",
                                                "F1": 1050, "F3": 1188, "F5": 1350}}
     assert thermal.partner_calibration(sp) is None
+
+
+def test_serie_da_semina_reale_poi_climatologia():
+    t = thermal.tmean(synthetic(end=2026))
+    known = date(2026, 12, 19)
+    ser, last = thermal.sowing_series(t, 2027, known, 4, range(2007, 2027))
+    assert len(ser) == (date(2027, 10, 31) - date(2026, 8, 1)).days + 1
+    assert last == (known - date(2026, 8, 1)).days
+    assert all(v >= 0 for v in ser)
+    # oltre i dati reali: media degli anni analoghi, quindi in estate più calore che in inverno
+    assert ser[(date(2027, 7, 15) - date(2026, 8, 1)).days] > ser[(date(2027, 1, 15) - date(2026, 8, 1)).days]

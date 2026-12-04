@@ -1,6 +1,6 @@
 // Forza degli alveari – metodo dei sesti (variante Liebefeld), valutazione a vista.
 // Ogni lato del favo è diviso in 6 sesti: 3 colonne × 2 righe (due linee verticali, una orizzontale).
-// Per ogni sesto si indica quanti sesti di superficie sono coperti da api: 0 (vuoto) – 6 (pieno).
+// Per ogni sesto si indica quanti sesti di superficie sono coperti da api (scala 0–6, vedi SCALE_TEXT).
 import type { Comb, SideScores } from './types'
 
 export const SESTI = 6
@@ -46,3 +46,21 @@ export function combProblems(combs: { n: number; a: (number | null)[] | null; b:
   })
   return p
 }
+
+/**
+ * Scala dei valori (release 0.5.0, M. Birolo 03/12/2026): lo 0 vale solo per il sesto completamente privo di api;
+ * le classi da 1 a 6 hanno tutte la stessa ampiezza, un sesto della superficie ciascuna.
+ */
+export const VALUE_MEANING = [
+  'sesto completamente privo di api',
+  'api fino a 1/6 del sesto',
+  'api fino a 2/6 (un terzo)',
+  'api fino a 3/6 (metà)',
+  'api fino a 4/6 (due terzi)',
+  'api fino a 5/6',
+  'api su tutto il sesto (oltre 5/6)'
+] as const
+export const SCALE_TEXT =
+  '0 = sesto completamente privo di api; da 1 a 6 = sesti della sua superficie coperti di api, a passi uguali di 1/6 ' +
+  '(1 = fino a 1/6, 3 = fino a metà, 6 = tutto coperto).'
+export const SCALE_CSV = '0 = sesto senza api; 1-6 = api fino a 1/6, 2/6, 3/6, 4/6, 5/6, 6/6 della superficie del sesto'

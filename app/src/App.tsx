@@ -9,6 +9,7 @@ import { Forecast } from './screens/Forecast'
 import { Home } from './screens/Home'
 import { ChooseReport } from './screens/ChooseReport'
 import { EventReport } from './screens/EventReport'
+import { Guide } from './screens/Guide'
 import { IconForecast, IconHome, IconInfo, IconList, IconPin, IconPlus } from './components/Icons'
 import { shortPlace } from './lib/forecast'
 import { useForecast } from './lib/useForecast'
@@ -18,7 +19,7 @@ const StrengthHome = lazy(() => import('./screens/Strength').then((m) => ({ defa
 const StrengthVisitForm = lazy(() => import('./screens/Strength').then((m) => ({ default: m.StrengthVisitForm })))
 const Admin = lazy(() => import('./screens/Admin'))
 
-type View = 'home' | 'choose' | 'new' | 'event' | 'mine' | 'sites' | 'info' | 'admin' | 'forecast' | 'forza' | 'forza-new'
+type View = 'home' | 'choose' | 'new' | 'event' | 'mine' | 'sites' | 'info' | 'admin' | 'forecast' | 'forza' | 'forza-new' | 'guida'
 /** schermate a tutta pagina con pulsanti fissi in basso (niente barra di navigazione su telefono) */
 const FULL: View[] = ['new', 'event', 'forza-new']
 
@@ -27,13 +28,15 @@ export default function App() {
   const [pid, setPid] = useState('')
   const [ready, setReady] = useState(false)
   const [fatal, setFatal] = useState('')
-  const [view, setView] = useState<View>('home')
+  // collegamento diretto alla pagina delle piante: …/#piante oppure …/#piante-robinia
+  const [view, setView] = useState<View>(() => (window.location.hash.startsWith('#piante') ? 'guida' : 'home'))
   const [sites, setSites] = useState<Site[]>([])
   const [obs, setObs] = useState<Observation[]>([])
   const [events, setEvents] = useState<GenericEvent[]>([])
   const [editing, setEditing] = useState<Observation | null>(null)
   const [admin, setAdmin] = useState(false)
   const [toast, setToast] = useState('')
+  const [guideFocus, setGuideFocus] = useState<string | null>(() => window.location.hash.match(/^#piante-([a-z_]+)$/)?.[1] ?? null)
   const fc = useForecast(sites)
   const envLabel = (import.meta.env.VITE_ENV_LABEL as string | undefined) ?? (store.mode === 'demo' ? 'DEMO' : '')
 
@@ -54,7 +57,23 @@ export default function App() {
       .catch((e) => setFatal('Impossibile collegarsi all\'archivio: ' + (e as Error).message))
   }, [store, refresh])
 
-  const go = (v: View) => { setEditing(null); setView(v); window.scrollTo(0, 0) }
+  // collegamento #piante aperto con l'app già aperta
+  useEffect(() => {
+    const onHash = () => {
+      const h = window.location.hash
+      if (!h.startsWith('#piante')) return
+      setGuideFocus(h.match(/^#piante-([a-z_]+)$/)?.[1] ?? null)
+      setEditing(null); setView('guida')
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  const go = (v: View) => {
+    setEditing(null); setView(v); window.scrollTo(0, 0)
+    const h = v === 'guida' ? '#piante' : ''
+    if (window.location.hash !== h) history.replaceState(null, '', window.location.pathname + window.location.search + h)
+  }
   const flash = (t: string) => { setToast(t); setTimeout(() => setToast(''), 3500) }
 
   if (fatal) return <main className="wrap"><p className="error">{fatal}</p></main>
@@ -78,7 +97,7 @@ export default function App() {
         {badge}
         <nav className="top-nav" aria-label="Menu principale">
           {([['home', 'Inizio'], ['forecast', 'Previsioni'], ['forza', 'Forza alveari'], ['mine', 'Le mie'], ['info', 'Info']] as const).map(([v, label]) => (
-            <button key={v} className={view === v || (v === 'mine' && view === 'sites') || (v === 'forza' && view === 'forza-new') ? 'on' : ''} aria-current={view === v ? 'page' : undefined} onClick={() => go(v)}>{label}</button>
+            <button key={v} className={view === v || (v === 'mine' && view === 'sites') || (v === 'forza' && view === 'forza-new') || (v === 'info' && view === 'guida') ? 'on' : ''} aria-current={view === v ? 'page' : undefined} onClick={() => go(v)}>{label}</button>
           ))}
         </nav>
         {fc.point && view !== 'forecast' && (
@@ -102,6 +121,7 @@ export default function App() {
             onMine={() => go('mine')}
             onSites={() => go('sites')}
             onStrength={() => go('forza')}
+            onGuide={() => { setGuideFocus(null); go('guida') }}
             footer={adminLink}
           />
         )}
@@ -144,7 +164,8 @@ export default function App() {
           />
         )}
         {view === 'sites' && <Sites store={store} sites={sites} onChanged={refresh} />}
-        {view === 'info' && <Info participantId={pid} mode={store.mode} onAdmin={() => go('admin')} />}
+        {view === 'info' && <Info participantId={pid} mode={store.mode} onAdmin={() => go('admin')} onGuide={() => { setGuideFocus(null); go('guida') }} />}
+        {view === 'guida' && <Guide focus={guideFocus} badge={badge} onReport={() => go('new')} />}
         {view === 'forecast' && <Forecast fc={fc} badge={badge} sites={sites} />}
 
         <Suspense fallback={loading}>

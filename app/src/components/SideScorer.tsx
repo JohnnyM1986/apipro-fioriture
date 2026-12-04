@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { IconCamera } from './Icons'
 import { rectify } from '../lib/rectify'
-import { GRID_COLS, GRID_ROWS, MAX_VALUE, SESTI, emptySide, nextEmpty, sideTotal } from '../lib/strength'
+import { GRID_COLS, GRID_ROWS, MAX_VALUE, SESTI, emptySide, nextEmpty, sideTotal , VALUE_MEANING } from '../lib/strength'
 
 const CORNERS = ['alto a sinistra', 'alto a destra', 'basso a destra', 'basso a sinistra']
 type Mode = 'idle' | 'corners' | 'working' | 'grid'
@@ -129,12 +129,12 @@ export function SideScorer({ label, value, onChange }: Props) {
           </div>
           <div className="value-bar" role="group" aria-label={sel != null ? `Valore del sesto ${sel + 1}` : 'Scegli un sesto'}>
             {Array.from({ length: MAX_VALUE + 1 }, (_, n) => (
-              <button key={n} type="button" disabled={sel == null} className={sel != null && value[sel] === n ? 'on' : ''} onClick={() => setVal(n)}>{n}</button>
+              <button key={n} type="button" disabled={sel == null} className={sel != null && value[sel] === n ? 'on' : ''} title={VALUE_MEANING[n]} onClick={() => setVal(n)}>{n}</button>
             ))}
           </div>
           <p className="hint value-legend">
-            {sel != null ? <>Sesto <b>{sel + 1}</b>: quanti sesti della sua superficie sono coperti di api? </> : <>Tutti i sesti sono valutati. Tocca un sesto per correggerlo. </>}
-            0 = nessuna ape, 6 = pieno.
+            {sel != null ? <>Sesto <b>{sel + 1}</b>: quanti sesti della sua superficie sono coperti di api?{value[sel] != null && <> Ora: <b>{value[sel]}</b> = {VALUE_MEANING[value[sel]!]}.</>} </> : <>Tutti i sesti sono valutati. Tocca un sesto per correggerlo. </>}
+            <br />0 = sesto completamente privo di api · 1–6 = api fino a 1/6, 2/6 … 6/6 della superficie (passi uguali).
           </p>
           <div className="row-actions">
             {photo && <button type="button" className="btn link" onClick={() => { setPts([]); setMode('corners') }}>Rifai gli angoli</button>}

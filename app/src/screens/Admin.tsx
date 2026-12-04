@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { IconCopy } from '../components/Icons'
 import { EVENT_COLUMNS, STRENGTH_COLUMNS, downloadCsv, toCsv, toCsvColumns } from '../lib/csv'
+import { SCALE_CSV } from '../lib/strength'
 import type { DataStore, MailResult } from '../lib/store'
 import type { AccessRequest, Beekeeper } from '../lib/types'
 
@@ -149,7 +150,7 @@ function Exports({ store }: { store: DataStore }) {
     setMsg('Preparo il file…')
     try {
       if (what === 'fioriture') { const r = await store.exportRows(); downloadCsv(toCsv(r), `apipro_osservazioni_${day()}.csv`); setMsg(`Esportate ${r.length} osservazioni.`) }
-      if (what === 'forza') { const r = await store.exportStrength(); downloadCsv(toCsvColumns(r, STRENGTH_COLUMNS), `apipro_forza_alveari_${day()}.csv`); setMsg(`Esportate ${r.length} righe (una per lato di favo).`) }
+      if (what === 'forza') { const r = (await store.exportStrength()).map((x) => ({ ...x, scala_valori: SCALE_CSV })); downloadCsv(toCsvColumns(r, STRENGTH_COLUMNS), `apipro_forza_alveari_${day()}.csv`); setMsg(`Esportate ${r.length} righe (una per lato di favo).`) }
       if (what === 'eventi') { const r = await store.exportEvents(); downloadCsv(toCsvColumns(r, EVENT_COLUMNS), `apipro_altre_segnalazioni_${day()}.csv`); setMsg(`Esportate ${r.length} segnalazioni.`) }
     } catch (e) {
       setMsg('Esportazione non riuscita: ' + (e as Error).message)
